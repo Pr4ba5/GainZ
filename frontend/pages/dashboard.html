@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - GainZ</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/sidebar.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+  <div id="sidebar-container"></div>
+
+  <main class="container">
+    <div class="fade-up">
+      <h1 style="margin-bottom: 8px;">Dashboard</h1>
+      <p style="margin-bottom: 32px; color: var(--text-secondary);">Welcome back! Here's your fitness summary.</p>
+    </div>
+
+    <!-- Streak Banner -->
+    <div class="card fade-up stagger-1"
+      style="background: linear-gradient(135deg, rgba(200, 255, 0, 0.1), rgba(0, 212, 255, 0.05)); border-left: 4px solid #c8ff00; margin-bottom: 24px;">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <h3 style="margin: 0; margin-bottom: 8px;">Current Streak</h3>
+          <p style="margin: 0; color: var(--text-secondary);">Keep the momentum going!</p>
+        </div>
+        <div style="text-align: right;">
+          <div style="font-size: 48px; font-family: 'Bebas Neue'; color: #c8ff00; letter-spacing: 2px;">
+            <span id="streak-value">0</span>
+          </div>
+          <div style="color: var(--text-secondary); font-size: 12px;">Days</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="grid grid-4 fade-up stagger-2">
+      <div class="stat-card">
+        <div class="stat-label">Total Workouts</div>
+        <div class="stat-value" id="total-workouts">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">This Week</div>
+        <div class="stat-value" id="this-week">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Volume</div>
+        <div class="stat-value" id="total-volume">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">PRs</div>
+        <div class="stat-value" id="prs">0</div>
+      </div>
+    </div>
+
+    <!-- This Week's Split -->
+    <div class="card fade-up stagger-3" style="margin-top: 32px;">
+      <h3>This Week's Split</h3>
+      <div class="grid grid-4" id="daily-split" style="margin-top: 16px;">
+        <!-- Populated by dashboard.js -->
+      </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="grid grid-2 fade-up stagger-4" style="margin-top: 32px;">
+      <div class="card">
+        <h3>Volume by Type</h3>
+        <canvas id="volume-chart" style="margin-top: 16px;"></canvas>
+      </div>
+    </div>
+
+    <!-- Recent PRs -->
+    <div class="card fade-up stagger-5" style="margin-top: 32px;">
+      <h3>Recent PRs</h3>
+      <div id="recent-prs" style="margin-top: 16px;">
+        <!-- Populated by dashboard.js -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Firebase CDN scripts -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+
+  <script src="../js/firebase-init.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/dashboard.js"></script>
+
+  <script>
+    // Load sidebar
+    document.addEventListener('DOMContentLoaded', () => {
+      Utils.loadSidebar('sidebar-container');
+    });
+
+    // Require auth
+    Utils.requireAuth();
+  </script>
+</body>
+
+</html>

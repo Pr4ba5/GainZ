@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log Workout - GainZ</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/sidebar.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+  <div id="sidebar-container"></div>
+
+  <main class="container">
+    <div class="fade-up">
+      <h1 style="margin-bottom: 8px;">Log Workout</h1>
+      <p style="margin-bottom: 32px; color: var(--text-secondary);">Track your exercises and progress.</p>
+    </div>
+
+    <!-- Workout Info -->
+    <div class="card fade-up stagger-1">
+      <h3>Workout Details</h3>
+
+      <div class="form-row" style="margin-top: 16px;">
+        <div class="form-group">
+          <label>Workout Name</label>
+          <input type="text" id="workout-name" placeholder="e.g., Chest Day">
+        </div>
+        <div class="form-group">
+          <label>Type</label>
+          <select id="workout-type">
+            <option value="Push">Push</option>
+            <option value="Pull">Pull</option>
+            <option value="Legs">Legs</option>
+            <option value="Custom">Custom</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top: 16px;">
+        <label
+          style="display: block; margin-bottom: 12px; color: var(--text-secondary); font-size: 12px; text-transform: uppercase;">Templates</label>
+        <div class="btn-group">
+          <button type="button" data-template="Push" class="btn-secondary">Push</button>
+          <button type="button" data-template="Pull" class="btn-secondary">Pull</button>
+          <button type="button" data-template="Legs" class="btn-secondary">Legs</button>
+          <button type="button" data-template="Custom" class="btn-secondary">Custom</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Exercises -->
+    <div class="card fade-up stagger-2" style="margin-top: 24px;">
+      <h3>Exercises</h3>
+      <div id="exercises-container" style="margin-top: 16px;">
+        <!-- Populated by logger.js -->
+      </div>
+      <button type="button" id="add-exercise-btn" class="btn-secondary" style="width: 100%; margin-top: 12px;">+ Add
+        Exercise</button>
+    </div>
+
+    <!-- Rest Timer -->
+    <div class="card fade-up stagger-3" style="margin-top: 24px;">
+      <h3>Rest Timer</h3>
+
+      <div style="text-align: center; margin: 24px 0;">
+        <div id="timer-display"
+          style="font-size: 64px; font-family: 'Space Mono'; letter-spacing: 4px; color: #c8ff00; font-weight: bold;">
+          00:00</div>
+      </div>
+
+      <div class="btn-group" style="margin-bottom: 16px;">
+        <button type="button" id="timer-start" class="btn-secondary">Start</button>
+        <button type="button" id="timer-pause" class="btn-secondary">Pause</button>
+        <button type="button" id="timer-reset" class="btn-secondary">Reset</button>
+      </div>
+
+      <div style="margin-top: 12px;">
+        <label
+          style="display: block; margin-bottom: 8px; color: var(--text-secondary); font-size: 12px; text-transform: uppercase;">Presets</label>
+        <div class="btn-group">
+          <button type="button" data-preset="1" class="btn-secondary btn-small">1min</button>
+          <button type="button" data-preset="1.5" class="btn-secondary btn-small">1:30</button>
+          <button type="button" data-preset="3" class="btn-secondary btn-small">3min</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Save -->
+    <div class="fade-up stagger-4" style="margin-top: 24px;">
+      <button id="save-workout-btn" style="width: 100%;">SAVE WORKOUT</button>
+    </div>
+  </main>
+
+  <!-- Firebase CDN scripts -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+  <script src="../js/firebase-init.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/logger.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      Utils.loadSidebar('sidebar-container');
+    });
+
+    Utils.requireAuth();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Split Planner - GainZ</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/sidebar.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+  <div id="sidebar-container"></div>
+
+  <main class="container">
+    <div class="fade-up">
+      <h1 style="margin-bottom: 8px;">Split Planner</h1>
+      <p style="margin-bottom: 32px; color: var(--text-secondary);">Plan your weekly workout routine. Click each day to
+        cycle through split types.</p>
+    </div>
+
+    <!-- Templates -->
+    <div class="card fade-up stagger-1">
+      <h3>Templates</h3>
+      <div class="btn-group" style="margin-top: 16px;">
+        <button id="ppl-template" class="btn-secondary">PPL</button>
+        <button id="upper-lower-template" class="btn-secondary">Upper/Lower</button>
+        <button id="bro-split-template" class="btn-secondary">Bro Split</button>
+        <button id="full-body-template" class="btn-secondary">Full Body</button>
+      </div>
+    </div>
+
+    <!-- Weekly Split -->
+    <div class="card fade-up stagger-2" style="margin-top: 24px;">
+      <h3>This Week</h3>
+      <div class="grid grid-4" id="split-grid" style="margin-top: 16px;">
+        <!-- Populated by split.js -->
+      </div>
+    </div>
+
+    <!-- Save -->
+    <div class="fade-up stagger-3" style="margin-top: 24px;">
+      <button id="save-split-btn" style="width: 100%;">SAVE SPLIT</button>
+    </div>
+  </main>
+
+  <!-- Firebase CDN scripts -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+  <script src="../js/firebase-init.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/split.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      Utils.loadSidebar('sidebar-container');
+    });
+
+    Utils.requireAuth();
+  </script>
+</body>
+
+</html>

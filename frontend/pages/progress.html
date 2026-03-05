@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progress - GainZ</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/sidebar.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+  <div id="sidebar-container"></div>
+
+  <main class="container">
+    <div class="fade-up">
+      <h1 style="margin-bottom: 8px;">Your Progress</h1>
+      <p style="margin-bottom: 32px; color: var(--text-secondary);">Track your strength gains and improvements.</p>
+    </div>
+
+    <!-- Volume Chart -->
+    <div class="card fade-up stagger-1">
+      <h3>Volume Over Time</h3>
+      <canvas id="volume-line-chart" style="margin-top: 16px;"></canvas>
+    </div>
+
+    <!-- Frequency & Progressive Overload -->
+    <div class="grid grid-2 fade-up stagger-2" style="margin-top: 24px;">
+      <div class="card">
+        <h3>Workout Frequency</h3>
+        <canvas id="frequency-doughnut-chart" style="margin-top: 16px;"></canvas>
+      </div>
+      <div id="progressive-overload">
+        <!-- Populated by progress.js -->
+      </div>
+    </div>
+
+    <!-- Plateau Detector -->
+    <div id="plateau-detector" class="fade-up stagger-3" style="margin-top: 24px;">
+      <!-- Populated by progress.js -->
+    </div>
+
+    <!-- PR Table -->
+    <div class="card fade-up stagger-4" style="margin-top: 24px;">
+      <h3>Personal Records</h3>
+      <div id="pr-table" style="margin-top: 16px;">
+        <!-- Populated by progress.js -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Firebase CDN scripts -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+
+  <script src="../js/firebase-init.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/progress.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      Utils.loadSidebar('sidebar-container');
+    });
+
+    Utils.requireAuth();
+  </script>
+</body>
+
+</html>

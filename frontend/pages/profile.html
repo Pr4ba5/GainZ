@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile - GainZ</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/sidebar.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+  <div id="sidebar-container"></div>
+
+  <main class="container">
+    <div class="fade-up">
+      <h1 style="margin-bottom: 8px;">Profile</h1>
+      <p style="margin-bottom: 32px; color: var(--text-secondary);">Manage your account and body measurements.</p>
+    </div>
+
+    <!-- Profile Settings -->
+    <div class="card fade-up stagger-1">
+      <h3>Profile Settings</h3>
+
+      <div class="form-row" style="margin-top: 16px;">
+        <div class="form-group">
+          <label>Name</label>
+          <input type="text" id="profile-name" placeholder="Your Name">
+        </div>
+        <div class="form-group">
+          <label>Goal</label>
+          <select id="profile-goal">
+            <option value="maintain">Maintain</option>
+            <option value="bulk">Bulk</option>
+            <option value="cut">Cut</option>
+            <option value="aggressive_bulk">Aggressive Bulk</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="save-profile-btn" style="width: 100%; margin-top: 16px;">SAVE PROFILE</button>
+    </div>
+
+    <!-- Body Measurements -->
+    <div class="card fade-up stagger-2" style="margin-top: 24px;">
+      <h3>Body Measurements</h3>
+
+      <div class="form-row" style="margin-top: 16px;">
+        <div class="form-group">
+          <label>Weight (kg)</label>
+          <input type="number" id="body-weight" placeholder="70" min="0" step="0.1">
+        </div>
+        <div class="form-group">
+          <label>Height (cm)</label>
+          <input type="number" id="body-height" placeholder="180" min="0" step="0.1">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Chest (cm)</label>
+          <input type="number" id="body-chest" placeholder="0" min="0" step="0.1">
+        </div>
+        <div class="form-group">
+          <label>Waist (cm)</label>
+          <input type="number" id="body-waist" placeholder="0" min="0" step="0.1">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Arm (cm)</label>
+          <input type="number" id="body-arm" placeholder="0" min="0" step="0.1">
+        </div>
+        <div class="form-group">
+          <label>Body Fat (%)</label>
+          <input type="number" id="body-bf" placeholder="0" min="0" step="0.1">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Hip (cm)</label>
+          <input type="number" id="body-hip" placeholder="0" min="0" step="0.1">
+        </div>
+        <div class="form-group">
+          <label>Thigh (cm)</label>
+          <input type="number" id="body-thigh" placeholder="0" min="0" step="0.1">
+        </div>
+      </div>
+
+      <!-- BMI Display -->
+      <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 16px 0;">
+        <div style="padding: 12px; background: var(--bg-primary); border-radius: 2px; text-align: center;">
+          <div style="color: var(--text-secondary); font-size: 11px; text-transform: uppercase;">BMI</div>
+          <div id="bmi-value"
+            style="font-size: 20px; font-family: 'Bebas Neue'; color: var(--accent-green); margin-top: 4px;">--</div>
+        </div>
+        <div style="padding: 12px; background: var(--bg-primary); border-radius: 2px; text-align: center;">
+          <div style="color: var(--text-secondary); font-size: 11px; text-transform: uppercase;">Category</div>
+          <div id="bmi-category" style="font-size: 14px; color: var(--accent-blue); margin-top: 4px;">--</div>
+        </div>
+      </div>
+
+      <button id="save-body-stats-btn" style="width: 100%;">SAVE BODY STATS</button>
+    </div>
+
+    <!-- Account -->
+    <div class="card fade-up stagger-3" style="margin-top: 24px;">
+      <h3>Account</h3>
+      <button id="profile-logout-btn" class="btn-danger" style="width: 100%; margin-top: 16px;"
+        onclick="logout()">LOGOUT</button>
+    </div>
+  </main>
+
+  <!-- Firebase CDN scripts -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+  <script src="../js/firebase-init.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/profile.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      Utils.loadSidebar('sidebar-container');
+    });
+
+    Utils.requireAuth();
+  </script>
+</body>
+
+</html>

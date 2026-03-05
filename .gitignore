@@ -1,0 +1,17 @@
+# .gitignore
+
+# Secret keys — NEVER upload these
+.env
+firebase/serviceAccountKey.json
+
+# Python junk
+__pycache__/
+*.pyc
+*.pyo
+
+# Node junk
+node_modules/
+
+# OS junk
+.DS_Store
+Thumbs.db

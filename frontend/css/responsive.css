@@ -1,0 +1,410 @@
+/* Large screens (1200px and up) */
+@media (min-width: 1200px) {
+  .container {
+    max-width: 1200px;
+  }
+
+  .grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Medium screens (768px to 1199px) */
+@media (max-width: 1199px) {
+  main {
+    padding: 32px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 36px;
+  }
+
+  h2 {
+    font-size: 28px;
+  }
+
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Tablets (768px to 899px) */
+@media (max-width: 899px) {
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    width: 240px;
+  }
+
+  .sidebar.active {
+    transform: translateX(0);
+  }
+
+  main {
+    margin-left: 0 !important;
+    padding: 24px;
+  }
+
+  .sidebar-toggle {
+    display: flex;
+  }
+
+  body.sidebar-open {
+    overflow: hidden;
+  }
+
+  body.sidebar-open::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 98;
+  }
+}
+
+/* Small screens (600px to 767px) */
+@media (max-width: 767px) {
+  main {
+    padding: 16px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  h2 {
+    font-size: 22px;
+  }
+
+  h3 {
+    font-size: 18px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  .stat-card {
+    padding: 16px;
+  }
+
+  .stat-value {
+    font-size: 24px;
+  }
+
+  .grid-2,
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .flex {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .flex-between {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .btn-group {
+    flex-direction: column;
+  }
+
+  .btn-group button {
+    width: 100%;
+  }
+
+  table {
+    font-size: 12px;
+  }
+
+  th, td {
+    padding: 8px 4px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .input-group {
+    flex-direction: column;
+  }
+
+  .input-group input {
+    width: 100%;
+  }
+
+  label {
+    font-size: 11px;
+  }
+
+  input, textarea, select {
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+}
+
+/* Extra small screens (below 600px) */
+@media (max-width: 599px) {
+  :root {
+    font-size: 14px;
+  }
+
+  main {
+    padding: 12px;
+  }
+
+  h1 {
+    font-size: 24px;
+    margin-bottom: 12px;
+  }
+
+  h2 {
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+
+  h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+
+  .card {
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+
+  .card-header {
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+  }
+
+  .stat-card {
+    padding: 12px;
+  }
+
+  .stat-value {
+    font-size: 20px;
+    margin: 8px 0;
+  }
+
+  .stat-label {
+    font-size: 10px;
+  }
+
+  .badge {
+    padding: 3px 8px;
+    font-size: 10px;
+  }
+
+  .btn-group {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .btn-group button {
+    padding: 10px 16px;
+    font-size: 12px;
+  }
+
+  button {
+    padding: 10px 16px;
+    font-size: 12px;
+  }
+
+  input, textarea, select {
+    padding: 10px;
+    font-size: 16px;
+  }
+
+  .modal-content {
+    width: 95%;
+    padding: 16px;
+  }
+
+  .modal-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .modal-header h2 {
+    margin: 0;
+  }
+
+  .modal-close {
+    align-self: flex-end;
+  }
+
+  table {
+    font-size: 11px;
+  }
+
+  th, td {
+    padding: 6px 3px;
+  }
+
+  .table-wrapper {
+    margin-top: 12px;
+  }
+
+  .flex {
+    gap: 8px;
+  }
+
+  .flex-col {
+    gap: 8px;
+  }
+
+  .mt-16 { margin-top: 12px; }
+  .mt-24 { margin-top: 16px; }
+  .mt-32 { margin-top: 20px; }
+  .mb-16 { margin-bottom: 12px; }
+  .mb-24 { margin-bottom: 16px; }
+
+  .px-16 { padding: 0 12px; }
+  .py-16 { padding: 12px 0; }
+
+  /* Hide less important elements on mobile */
+  .hide-mobile {
+    display: none !important;
+  }
+
+  /* Stack everything vertically */
+  .sidebar-toggle {
+    top: 12px;
+    left: 12px;
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+  }
+}
+
+/* Landscape orientation adjustments (max 900px height) */
+@media (max-height: 900px) and (orientation: landscape) {
+  main {
+    padding: 16px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  h2 {
+    font-size: 18px;
+  }
+
+  .card {
+    padding: 12px;
+  }
+
+  input, textarea, select,
+  button {
+    padding: 8px;
+    font-size: 13px;
+  }
+
+  .stat-value {
+    font-size: 20px;
+  }
+}
+
+/* Touch device adjustments */
+@media (hover: none) and (pointer: coarse) {
+  button,
+  .nav-link,
+  a {
+    padding: 14px 16px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  input, textarea, select {
+    padding: 12px;
+    font-size: 16px;
+  }
+
+  /* Increase touch target size */
+  button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Reduce hover effects on touch devices */
+  button:hover {
+    transform: none;
+  }
+
+  .nav-link:hover {
+    background: transparent;
+  }
+}
+
+/* Print styles */
+@media print {
+  .sidebar,
+  .sidebar-toggle,
+  button,
+  input,
+  select,
+  textarea {
+    display: none;
+  }
+
+  main {
+    margin-left: 0;
+    padding: 0;
+  }
+
+  .card {
+    page-break-inside: avoid;
+    border: 1px solid #000;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+}
+
+/* High DPI displays (retina) */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  * {
+    border-width: 0.5px;
+  }
+}
+
+/* Dark mode (system preference) - already dark by default */
+@media (prefers-color-scheme: dark) {
+  /* Already implemented as dark theme */
+}
+
+/* Light mode would go here if needed */
+@media (prefers-color-scheme: light) {
+  /* Currently not implemented - keeping dark theme only */
+}

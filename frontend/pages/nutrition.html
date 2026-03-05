@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nutrition - GainZ</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/sidebar.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+  <div id="sidebar-container"></div>
+
+  <main class="container">
+    <div class="fade-up">
+      <h1 style="margin-bottom: 8px;">Nutrition Calculator</h1>
+      <p style="margin-bottom: 32px; color: var(--text-secondary);">Get your personalized macro targets using the
+        Mifflin-St Jeor formula.</p>
+    </div>
+
+    <!-- Calculator Form -->
+    <div class="card fade-up stagger-1">
+      <h3>Your Profile</h3>
+
+      <div class="form-row" style="margin-top: 16px;">
+        <div class="form-group">
+          <label>Weight (kg)</label>
+          <input type="number" id="weight-input" placeholder="70" min="0" step="0.1">
+        </div>
+        <div class="form-group">
+          <label>Height (cm)</label>
+          <input type="number" id="height-input" placeholder="180" min="0" step="0.1">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Age</label>
+          <input type="number" id="age-input" placeholder="25" min="0" max="120">
+        </div>
+        <div class="form-group">
+          <label>Gender</label>
+          <select id="gender-select">
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Activity Level</label>
+          <select id="activity-level-select">
+            <option value="sedentary">Sedentary (little activity)</option>
+            <option value="light">Light (1-3 days/week)</option>
+            <option value="moderate" selected>Moderate (3-5 days/week)</option>
+            <option value="very_active">Very Active (6-7 days/week)</option>
+            <option value="extremely_active">Extremely Active (2x/day)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Goal</label>
+          <select id="goal-select">
+            <option value="maintain">Maintain</option>
+            <option value="bulk">Bulk (+300 cal)</option>
+            <option value="cut">Cut (-500 cal)</option>
+            <option value="aggressive_bulk">Aggressive Bulk (+500 cal)</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="calculate-macros-btn" style="width: 100%; margin-top: 16px;">CALCULATE MACROS</button>
+    </div>
+
+    <!-- Results -->
+    <div id="macros-result" style="margin-top: 24px;">
+      <!-- Populated by nutrition.js -->
+    </div>
+  </main>
+
+  <!-- Firebase CDN scripts -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+  <script src="../js/firebase-init.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/nutrition.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      Utils.loadSidebar('sidebar-container');
+    });
+
+    Utils.requireAuth();
+  </script>
+</body>
+
+</html>
